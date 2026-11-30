@@ -3,113 +3,668 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Add Project | LandSight AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Project | LandSight</title>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
     <style>
+        :root {
+            --navy: #12283a;
+            --blue: #2563eb;
+            --bg: #f4f7fb;
+            --ink: #172b3d;
+            --muted: #718096;
+            --line: #e7edf4;
+        }
+
+        * { box-sizing: border-box; }
+
         body {
-            background: #f3f6fa;
-            color: #1e293b;
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: "Segoe UI", Arial, sans-serif;
         }
-        .form-container {
-            max-width: 850px;
-            margin: 40px auto;
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            min-height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: var(--navy);
+            color: white;
+            padding: 25px 17px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 5px 9px 30px;
+        }
+
+        .brand-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: #244a64;
+            color: #8fc5ff;
+            font-size: 19px;
+        }
+
+        .brand-name {
+            font-size: 19px;
+            font-weight: 750;
+        }
+
+        .brand-sub {
+            color: #91a8ba;
+            font-size: 9px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .nav-label {
+            color: #7892a6;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            padding: 8px 12px;
+        }
+
+        .side-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #c4d2dd;
+            text-decoration: none;
+            padding: 11px 13px;
+            border-radius: 9px;
+            margin: 4px 0;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .side-link i {
+            width: 18px;
+            text-align: center;
+        }
+
+        .side-link:hover,
+        .side-link.active {
+            background: #24465d;
+            color: white;
+        }
+
+        .side-link.active {
+            box-shadow: inset 3px 0 #68a9f7;
+        }
+
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 20px;
+            left: 25px;
+            color: #8098aa;
+            font-size: 10px;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 245px;
+            padding: 30px 35px;
+        }
+
+        .eyebrow {
+            color: var(--blue);
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 750;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        /* FORM PANEL */
+
+        .form-panel {
+            max-width: 1050px;
+            margin-top: 24px;
             background: white;
-            padding: 35px;
-            border-radius: 15px;
-            box-shadow: 0 4px 20px rgba(0,0,0,.05);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            box-shadow: 0 4px 18px #172b3d07;
+            overflow: hidden;
         }
-        label {
-            font-weight: 600;
+
+        .form-header {
+            padding: 19px 25px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .form-header h2 {
+            font-size: 15px;
+            font-weight: 750;
+            margin: 0;
+        }
+
+        .form-header p {
+            color: var(--muted);
+            font-size: 11px;
+            margin: 5px 0 0;
+        }
+
+        .form-content {
+            padding: 25px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 19px;
+        }
+
+        .section-icon {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: #eff5ff;
+            color: var(--blue);
+        }
+
+        .section-heading h3 {
+            font-size: 13px;
+            font-weight: 750;
+            margin: 0;
+        }
+
+        .section-heading p {
+            font-size: 10px;
+            color: var(--muted);
+            margin: 3px 0 0;
+        }
+
+        .form-label {
+            color: #344b60;
+            font-size: 11px;
+            font-weight: 700;
             margin-bottom: 7px;
+        }
+
+        .form-control,
+        .form-select {
+            min-height: 42px;
+            border: 1px solid #dfe6ee;
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--ink);
+            padding: 10px 12px;
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #77a5ef;
+            box-shadow: 0 0 0 3px #2563eb12;
+        }
+
+        .form-text {
+            font-size: 10px;
+            color: #8a98a8;
+        }
+
+        .form-section {
+            padding-bottom: 24px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #edf1f5;
+        }
+
+        .form-section:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 20px;
+            border-top: 1px solid var(--line);
+            margin-top: 22px;
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            border-color: var(--blue);
+            border-radius: 8px;
+            padding: 10px 17px;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+
+        .btn-outline-secondary {
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 12px;
+        }
+
+        .footer {
+            color: #91a0af;
+            font-size: 10px;
+            margin-top: 20px;
+        }
+
+        @media(max-width: 760px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                min-height: auto;
+                padding: 14px;
+            }
+
+            .brand {
+                padding-bottom: 12px;
+            }
+
+            .sidebar-bottom,
+            .nav-label {
+                display: none;
+            }
+
+            .sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .side-link {
+                padding: 9px;
+                font-size: 11px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 22px 14px;
+            }
+
+            .form-content {
+                padding: 18px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+            }
         }
     </style>
 </head>
+
 <body>
 
-<div class="container">
-    <div class="form-container">
-        <h2 class="fw-bold">Add Land Acquisition Project</h2>
-        <p class="text-secondary mb-4">
-            Enter project information to evaluate acquisition progress and risk.
-        </p>
+<!-- SIDEBAR -->
 
-        {% if error %}
-        <div class="alert alert-danger">{{ error }}</div>
-        {% endif %}
+<aside class="sidebar">
 
-        <form method="POST">
-            {% csrf_token %}
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="fa-solid fa-earth-asia"></i>
+        </div>
 
-            <div class="row g-3">
-
-                <div class="col-md-12">
-                    <label>Project Name</label>
-                    <input name="project_name" class="form-control" required>
-                </div>
-
-                <div class="col-md-6">
-                    <label>District</label>
-                    <input name="district" class="form-control" required>
-                </div>
-
-                <div class="col-md-6">
-                    <label>State</label>
-                    <input name="state" class="form-control" required>
-                </div>
-
-                <div class="col-md-4">
-                    <label>Total Land Parcels</label>
-                    <input type="number" min="1" name="total_parcels" class="form-control" required>
-                </div>
-
-                <div class="col-md-4">
-                    <label>Acquired Parcels</label>
-                    <input type="number" min="0" name="acquired_parcels" value="0" class="form-control" required>
-                </div>
-
-                <div class="col-md-4">
-                    <label>Pending Approvals</label>
-                    <input type="number" min="0" name="pending_approvals" value="0" class="form-control" required>
-                </div>
-
-                <div class="col-md-6">
-                    <label>Planned Duration (Days)</label>
-                    <input type="number" min="1" name="planned_duration_days" class="form-control" required>
-                </div>
-
-                <div class="col-md-6">
-                    <label>Elapsed Duration (Days)</label>
-                    <input type="number" min="0" name="elapsed_days" value="0" class="form-control" required>
-                </div>
-
-                <div class="col-md-12">
-                    <label>Project Status</label>
-                    <select name="status" class="form-select">
-                        <option value="Planning">Planning</option>
-                        <option value="In Progress">In Progress</option>
-                        <option value="Completed">Completed</option>
-                        <option value="Delayed">Delayed</option>
-                    </select>
-                </div>
-
-                <div class="col-md-12">
-                    <label>Additional Notes</label>
-                    <textarea name="notes" class="form-control" rows="3"></textarea>
-                </div>
-
-            </div>
-
-            <div class="mt-4 d-flex gap-2">
-                <button class="btn btn-primary px-4" type="submit">
-                    Save Project
-                </button>
-                <a href="/" class="btn btn-outline-secondary">
-                    Cancel
-                </a>
-            </div>
-        </form>
+        <div>
+            <div class="brand-name">LandSight</div>
+            <div class="brand-sub">Land Acquisition Monitoring</div>
+        </div>
     </div>
-</div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <nav>
+        <a href="/" class="side-link">
+            <i class="fa-solid fa-gauge-high"></i> Dashboard
+        </a>
+
+        <a href="/projects/" class="side-link">
+            <i class="fa-solid fa-folder-open"></i> All Projects
+        </a>
+
+        <a href="/add-project/" class="side-link active">
+            <i class="fa-solid fa-circle-plus"></i> Add New Project
+        </a>
+
+        <a href="/analytics/" class="side-link">
+            <i class="fa-solid fa-chart-line"></i> Risk Analytics
+        </a>
+    </nav>
+
+    <div class="nav-label mt-4">SYSTEM</div>
+
+    <a href="/admin/" class="side-link">
+        <i class="fa-solid fa-sliders"></i> Administration
+    </a>
+
+    <div class="sidebar-bottom">
+        LandSight · Project Monitoring System<br>
+        Version 1.0
+    </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <div class="eyebrow">Workspace / Project Registration</div>
+
+    <h1>Add New Project</h1>
+
+    <p class="subtitle">
+        Register a land acquisition project and provide its initial details.
+    </p>
+
+    <div class="form-panel">
+
+        <div class="form-header">
+            <h2>
+                <i class="fa-solid fa-file-circle-plus me-2 text-primary"></i>
+                Project Registration Form
+            </h2>
+
+            <p>
+                Complete the following information to register a new project.
+            </p>
+        </div>
+
+        <div class="form-content">
+
+            {% if error %}
+                <div class="alert alert-danger py-2 small">
+                    <i class="fa-solid fa-circle-exclamation me-2"></i>
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <!-- SECTION 1 -->
+
+                <section class="form-section">
+
+                    <div class="section-heading">
+                        <div class="section-icon">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+
+                        <div>
+                            <h3>Project Information</h3>
+                            <p>Basic identification and location details</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-12">
+                            <label class="form-label">Project Name *</label>
+
+                            <input
+                                type="text"
+                                name="project_name"
+                                class="form-control"
+                                placeholder="Enter project name"
+                                required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">District *</label>
+
+                            <input
+                                type="text"
+                                name="district"
+                                class="form-control"
+                                placeholder="Enter district"
+                                required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">State *</label>
+
+                            <input
+                                type="text"
+                                name="state"
+                                class="form-control"
+                                placeholder="Enter state"
+                                required>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- SECTION 2 -->
+
+                <section class="form-section">
+
+                    <div class="section-heading">
+                        <div class="section-icon">
+                            <i class="fa-solid fa-map"></i>
+                        </div>
+
+                        <div>
+                            <h3>Land Acquisition Details</h3>
+                            <p>Land parcel and approval information</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-4">
+                            <label class="form-label">Total Land Parcels *</label>
+
+                            <input
+                                type="number"
+                                min="1"
+                                name="total_parcels"
+                                class="form-control"
+                                placeholder="e.g. 200"
+                                required>
+
+                            <div class="form-text">
+                                Total parcels planned for acquisition.
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Acquired Parcels *</label>
+
+                            <input
+                                type="number"
+                                min="0"
+                                name="acquired_parcels"
+                                value="0"
+                                class="form-control"
+                                required>
+
+                            <div class="form-text">
+                                Parcels already acquired.
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Pending Approvals *</label>
+
+                            <input
+                                type="number"
+                                min="0"
+                                name="pending_approvals"
+                                value="0"
+                                class="form-control"
+                                required>
+
+                            <div class="form-text">
+                                Approvals still awaiting completion.
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- SECTION 3 -->
+
+                <section class="form-section">
+
+                    <div class="section-heading">
+                        <div class="section-icon">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+
+                        <div>
+                            <h3>Project Timeline</h3>
+                            <p>Planned and elapsed project duration</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label class="form-label">Planned Duration (Days) *</label>
+
+                            <input
+                                type="number"
+                                min="1"
+                                name="planned_duration_days"
+                                class="form-control"
+                                placeholder="e.g. 180"
+                                required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Elapsed Duration (Days) *</label>
+
+                            <input
+                                type="number"
+                                min="0"
+                                name="elapsed_days"
+                                value="0"
+                                class="form-control"
+                                required>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- SECTION 4 -->
+
+                <section class="form-section">
+
+                    <div class="section-heading">
+                        <div class="section-icon">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                        </div>
+
+                        <div>
+                            <h3>Status and Additional Information</h3>
+                            <p>Current project status and remarks</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-12">
+                            <label class="form-label">Project Status</label>
+
+                            <select name="status" class="form-select">
+                                <option value="Planning">Planning</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Delayed">Delayed</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label">Additional Notes</label>
+
+                            <textarea
+                                name="notes"
+                                class="form-control"
+                                rows="4"
+                                placeholder="Enter any additional project information or remarks..."></textarea>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ACTIONS -->
+
+                <div class="form-actions">
+
+                    <span class="text-secondary small">
+                        <i class="fa-solid fa-circle-info me-1"></i>
+                        Fields marked with * are required.
+                    </span>
+
+                    <div class="d-flex gap-2">
+
+                        <a href="/" class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-floppy-disk me-2"></i>
+                            Save Project
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        © LandSight · Land Acquisition Monitoring System
+    </div>
+
+</main>
 
 </body>
 </html>

@@ -82,3 +82,9 @@ class AcquisitionProject(models.Model):
 
     def __str__(self):
         return self.project_name
+    @property
+    def remaining_duration_days(self):
+        return max(
+            self.planned_duration_days - self.elapsed_days,
+            0
+        )

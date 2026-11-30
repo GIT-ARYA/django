@@ -1,26 +1,594 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>All Projects | LandSight AI</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body style="background:#f3f6fa">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Projects | LandSight</title>
 
-<div class="container py-5">
-    <div class="d-flex justify-content-between mb-4">
-        <div>
-            <h2 class="fw-bold">All Acquisition Projects</h2>
-            <p class="text-secondary">Manage and monitor land acquisition projects.</p>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #12283a;
+            --blue: #2563eb;
+            --bg: #f4f7fb;
+            --ink: #172b3d;
+            --muted: #718096;
+            --line: #e7edf4;
+            --green: #16845b;
+            --amber: #c98216;
+            --red: #d94848;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            min-height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: var(--navy);
+            color: white;
+            padding: 25px 17px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 5px 9px 30px;
+        }
+
+        .brand-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: #244a64;
+            color: #8fc5ff;
+            font-size: 19px;
+        }
+
+        .brand-name {
+            font-size: 19px;
+            font-weight: 750;
+        }
+
+        .brand-sub {
+            color: #91a8ba;
+            font-size: 9px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .nav-label {
+            color: #7892a6;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            padding: 8px 12px;
+        }
+
+        .side-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #c4d2dd;
+            text-decoration: none;
+            padding: 11px 13px;
+            border-radius: 9px;
+            margin: 4px 0;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .side-link i {
+            width: 18px;
+            text-align: center;
+        }
+
+        .side-link:hover,
+        .side-link.active {
+            background: #24465d;
+            color: white;
+        }
+
+        .side-link.active {
+            box-shadow: inset 3px 0 #68a9f7;
+        }
+
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 20px;
+            left: 25px;
+            color: #8098aa;
+            font-size: 10px;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 245px;
+            padding: 30px 32px;
+        }
+
+        .eyebrow {
+            color: var(--blue);
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 750;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            border-color: var(--blue);
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+
+        /* SUMMARY */
+
+        .summary-card {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 16px 19px;
+            margin-top: 22px;
+            margin-bottom: 18px;
+        }
+
+        .summary-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 650;
+        }
+
+        .summary-number {
+            font-size: 24px;
+            font-weight: 750;
+            margin-top: 5px;
+        }
+
+        /* TABLE PANEL */
+
+        .panel {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            box-shadow: 0 4px 15px #172b3d06;
+            overflow: hidden;
+        }
+
+        .panel-head {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .panel-title {
+            font-size: 15px;
+            font-weight: 750;
+            margin: 0;
+        }
+
+        .panel-caption {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        /* FILTERS */
+
+        .filter-area {
+            display: grid;
+            grid-template-columns: minmax(200px, 1.5fr) 1fr 1fr;
+            gap: 11px;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .filter-control {
+            position: relative;
+        }
+
+        .filter-control i {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            color: #91a0af;
+            font-size: 12px;
+        }
+
+        .filter-control input,
+        .filter-control select {
+            width: 100%;
+            height: 38px;
+            border: 1px solid #dfe6ee;
+            border-radius: 8px;
+            padding: 8px 11px;
+            color: var(--ink);
+            background: white;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .filter-control input {
+            padding-left: 34px;
+        }
+
+        .filter-control input:focus,
+        .filter-control select:focus {
+            border-color: #77a5ef;
+            box-shadow: 0 0 0 3px #2563eb12;
+        }
+
+        /* TABLE */
+
+        .table {
+            margin: 0;
+            font-size: 12px;
+        }
+
+        .table thead th {
+            background: #f9fbfd;
+            color: #8190a0;
+            font-size: 10px;
+            font-weight: 750;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            padding: 14px 15px;
+            border-bottom: 1px solid var(--line);
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            padding: 15px;
+            vertical-align: middle;
+            border-color: #eff2f6;
+        }
+
+        .project-name {
+            font-weight: 700;
+            color: #24394c;
+        }
+
+        .district {
+            color: #516579;
+            font-weight: 550;
+        }
+
+        .state {
+            color: var(--muted);
+        }
+
+        .progress-wrap {
+            min-width: 110px;
+        }
+
+        .progress-value {
+            font-size: 11px;
+            font-weight: 700;
+            color: #516579;
+        }
+
+        .progress {
+            height: 6px;
+            background: #edf1f6;
+            border-radius: 20px;
+            margin-top: 6px;
+        }
+
+        .progress-bar {
+            background: #4384df;
+            border-radius: 20px;
+        }
+
+        .risk-pill,
+        .status-pill {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 750;
+            white-space: nowrap;
+        }
+
+        .risk-high {
+            background: #fff0f0;
+            color: var(--red);
+        }
+
+        .risk-medium {
+            background: #fff6e8;
+            color: var(--amber);
+        }
+
+        .risk-low {
+            background: #eaf7f0;
+            color: var(--green);
+        }
+
+        .status-planning {
+            background: #eff3f8;
+            color: #60758a;
+        }
+
+        .status-progress {
+            background: #edf4ff;
+            color: #326bc0;
+        }
+
+        .status-completed {
+            background: #eaf7f0;
+            color: var(--green);
+        }
+
+        .status-delayed {
+            background: #fff0f0;
+            color: var(--red);
+        }
+
+        .view-btn {
+            border: 1px solid #dce5f0;
+            color: #376db9;
+            border-radius: 7px;
+            padding: 6px 10px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 650;
+        }
+
+        .view-btn:hover {
+            background: #eff5ff;
+            color: #2459a8;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 35px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .footer {
+            color: #91a0af;
+            font-size: 10px;
+            margin-top: 20px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1000px) {
+            .filter-area {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .search-filter {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media(max-width: 760px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                min-height: auto;
+                padding: 14px;
+            }
+
+            .brand {
+                padding-bottom: 12px;
+            }
+
+            .sidebar-bottom,
+            .nav-label {
+                display: none;
+            }
+
+            .sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .side-link {
+                padding: 9px;
+                font-size: 11px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 22px 14px;
+            }
+
+            .filter-area {
+                grid-template-columns: 1fr;
+            }
+
+            .search-filter {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="fa-solid fa-earth-asia"></i>
         </div>
-        <a href="/add-project/" class="btn btn-primary align-self-center">
-            + Add Project
-        </a>
+
+        <div>
+            <div class="brand-name">LandSight</div>
+            <div class="brand-sub">Land Acquisition Monitoring</div>
+        </div>
     </div>
 
-    <div class="card border-0 shadow-sm p-3">
+    <div class="nav-label">WORKSPACE</div>
+
+    <nav>
+        <a href="/" class="side-link">
+            <i class="fa-solid fa-gauge-high"></i> Dashboard
+        </a>
+
+        <a href="/projects/" class="side-link active">
+            <i class="fa-solid fa-folder-open"></i> All Projects
+        </a>
+
+        <a href="/add-project/" class="side-link">
+            <i class="fa-solid fa-circle-plus"></i> Add New Project
+        </a>
+
+        <a href="/analytics/" class="side-link">
+            <i class="fa-solid fa-chart-line"></i> Risk Analytics
+        </a>
+    </nav>
+
+    <div class="nav-label mt-4">SYSTEM</div>
+
+    <a href="/admin/" class="side-link">
+        <i class="fa-solid fa-sliders"></i> Administration
+    </a>
+
+    <div class="sidebar-bottom">
+        LandSight · Project Monitoring System<br>
+        Version 1.0
+    </div>
+
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+        <div>
+            <div class="eyebrow">Workspace / Projects</div>
+
+            <h1>All Projects</h1>
+
+            <p class="subtitle">
+                Manage and monitor land acquisition projects across districts.
+            </p>
+        </div>
+
+        <a href="/add-project/" class="btn btn-primary">
+            <i class="fa-solid fa-plus me-2"></i>
+            Add New Project
+        </a>
+
+    </div>
+
+    <!-- SUMMARY -->
+
+    <div class="summary-card">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <div class="summary-label">REGISTERED PROJECTS</div>
+                <div class="summary-number" id="projectCount">
+                    {{ projects|length }}
+                </div>
+            </div>
+
+            <div class="text-secondary small">
+                <i class="fa-solid fa-database me-2"></i>
+                Project records
+            </div>
+        </div>
+    </div>
+
+    <!-- PROJECT TABLE -->
+
+    <section class="panel">
+
+        <div class="panel-head">
+            <h2 class="panel-title">Project Register</h2>
+
+            <div class="panel-caption">
+                Search, filter and inspect registered acquisition projects.
+            </div>
+        </div>
+
+        <!-- FILTERS -->
+
+        <div class="filter-area">
+
+            <div class="filter-control search-filter">
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search project name or district..."
+                >
+            </div>
+
+            <div class="filter-control">
+                <select id="statusFilter">
+                    <option value="">All statuses</option>
+                    <option value="Planning">Planning</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Delayed">Delayed</option>
+                </select>
+            </div>
+
+            <div class="filter-control">
+                <select id="riskFilter">
+                    <option value="">All risk levels</option>
+                    <option value="Low">Low Risk</option>
+                    <option value="Medium">Medium Risk</option>
+                    <option value="High">High Risk</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+
         <div class="table-responsive">
+
             <table class="table table-hover align-middle">
+
                 <thead>
                     <tr>
                         <th>Project Name</th>
@@ -29,41 +597,202 @@
                         <th>Progress</th>
                         <th>Risk Score</th>
                         <th>Risk Level</th>
+                        <th>Status</th>
                         <th>Details</th>
                     </tr>
                 </thead>
-                <tbody>
+
+                <tbody id="projectTableBody">
+
                     {% for project in projects %}
-                    <tr>
-                        <td>{{ project.project_name }}</td>
-                        <td>{{ project.district }}</td>
-                        <td>{{ project.state }}</td>
-                        <td>{{ project.progress_percent }}%</td>
-                        <td>{{ project.risk_score }}</td>
+
+                    <tr class="project-row"
+                        data-name="{{ project.project_name|lower }}"
+                        data-district="{{ project.district|lower }}"
+                        data-status="{{ project.status }}"
+                        data-risk="{{ project.risk_level }}">
+
                         <td>
-                            <strong>{{ project.risk_level }}</strong>
+                            <span class="project-name">
+                                {{ project.project_name }}
+                            </span>
                         </td>
+
+                        <td class="district">
+                            {{ project.district }}
+                        </td>
+
+                        <td class="state">
+                            {{ project.state }}
+                        </td>
+
                         <td>
-                            <a href="{% url 'project_detail' project.pk %}"
-                               class="btn btn-sm btn-outline-primary">
-                                View
+                            <div class="progress-wrap">
+
+                                <span class="progress-value">
+                                    {{ project.progress_percent }}%
+                                </span>
+
+                                <div class="progress">
+                                    <div
+                                        class="progress-bar"
+                                        role="progressbar"
+                                        style="width: {{ project.progress_percent }}%">
+                                    </div>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            <strong>{{ project.risk_score }}</strong>
+                        </td>
+
+                        <td>
+
+                            <span class="risk-pill
+                                {% if project.risk_level == 'High' %}
+                                    risk-high
+                                {% elif project.risk_level == 'Medium' %}
+                                    risk-medium
+                                {% else %}
+                                    risk-low
+                                {% endif %}">
+
+                                {{ project.risk_level }}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <span class="status-pill
+                                {% if project.status == 'Planning' %}
+                                    status-planning
+                                {% elif project.status == 'In Progress' %}
+                                    status-progress
+                                {% elif project.status == 'Completed' %}
+                                    status-completed
+                                {% elif project.status == 'Delayed' %}
+                                    status-delayed
+                                {% endif %}">
+
+                                {{ project.status }}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="{% url 'project_detail' project.pk %}"
+                                class="view-btn">
+
+                                View <i class="fa-solid fa-arrow-right ms-1"></i>
+
                             </a>
+
                         </td>
+
                     </tr>
+
                     {% empty %}
+
                     <tr>
-                        <td colspan="7" class="text-center">
+                        <td colspan="8" class="text-center py-4 text-secondary">
                             No projects available.
                         </td>
                     </tr>
+
                     {% endfor %}
+
                 </tbody>
+
             </table>
+
+            <div class="no-results" id="noResults">
+                <i class="fa-solid fa-magnifying-glass mb-2"></i>
+                <br>
+                No matching projects found.
+                <br>
+                Try changing your search or filters.
+            </div>
+
         </div>
+
+    </section>
+
+    <div class="footer">
+        © LandSight · Land Acquisition Monitoring System
     </div>
 
-    <a href="/" class="btn btn-outline-secondary mt-3">Back to Dashboard</a>
-</div>
+</main>
+
+<!-- SEARCH AND FILTER LOGIC -->
+
+<script>
+
+const searchInput = document.getElementById("searchInput");
+const statusFilter = document.getElementById("statusFilter");
+const riskFilter = document.getElementById("riskFilter");
+
+const rows = document.querySelectorAll(".project-row");
+const noResults = document.getElementById("noResults");
+const projectCount = document.getElementById("projectCount");
+
+function filterProjects() {
+
+    const searchValue = searchInput.value.toLowerCase().trim();
+    const selectedStatus = statusFilter.value;
+    const selectedRisk = riskFilter.value;
+
+    let visibleCount = 0;
+
+    rows.forEach(row => {
+
+        const name = row.dataset.name;
+        const district = row.dataset.district;
+        const status = row.dataset.status;
+        const risk = row.dataset.risk;
+
+        const matchesSearch =
+            name.includes(searchValue) ||
+            district.includes(searchValue);
+
+        const matchesStatus =
+            selectedStatus === "" ||
+            status === selectedStatus;
+
+        const matchesRisk =
+            selectedRisk === "" ||
+            risk === selectedRisk;
+
+        const visible =
+            matchesSearch &&
+            matchesStatus &&
+            matchesRisk;
+
+        row.style.display = visible ? "" : "none";
+
+        if (visible) {
+            visibleCount++;
+        }
+
+    });
+
+    noResults.style.display =
+        visibleCount === 0 ? "block" : "none";
+
+    projectCount.textContent = visibleCount;
+}
+
+searchInput.addEventListener("input", filterProjects);
+statusFilter.addEventListener("change", filterProjects);
+riskFilter.addEventListener("change", filterProjects);
+
+</script>
 
 </body>
 </html>
