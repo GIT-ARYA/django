@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Projects | LandSight AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body style="background:#f3f6fa">
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between mb-4">
+        <div>
+            <h2 class="fw-bold">All Acquisition Projects</h2>
+            <p class="text-secondary">Manage and monitor land acquisition projects.</p>
+        </div>
+        <a href="/add-project/" class="btn btn-primary align-self-center">
+            + Add Project
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm p-3">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Project Name</th>
+                        <th>District</th>
+                        <th>State</th>
+                        <th>Progress</th>
+                        <th>Risk Score</th>
+                        <th>Risk Level</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for project in projects %}
+                    <tr>
+                        <td>{{ project.project_name }}</td>
+                        <td>{{ project.district }}</td>
+                        <td>{{ project.state }}</td>
+                        <td>{{ project.progress_percent }}%</td>
+                        <td>{{ project.risk_score }}</td>
+                        <td>
+                            <strong>{{ project.risk_level }}</strong>
+                        </td>
+                        <td>
+                            <a href="{% url 'project_detail' project.pk %}"
+                               class="btn btn-sm btn-outline-primary">
+                                View
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center">
+                            No projects available.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <a href="/" class="btn btn-outline-secondary mt-3">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

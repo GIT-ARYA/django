@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Project | LandSight AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f3f6fa;
+            color: #1e293b;
+        }
+        .form-container {
+            max-width: 850px;
+            margin: 40px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,.05);
+        }
+        label {
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="form-container">
+        <h2 class="fw-bold">Add Land Acquisition Project</h2>
+        <p class="text-secondary mb-4">
+            Enter project information to evaluate acquisition progress and risk.
+        </p>
+
+        {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="row g-3">
+
+                <div class="col-md-12">
+                    <label>Project Name</label>
+                    <input name="project_name" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label>District</label>
+                    <input name="district" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label>State</label>
+                    <input name="state" class="form-control" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label>Total Land Parcels</label>
+                    <input type="number" min="1" name="total_parcels" class="form-control" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label>Acquired Parcels</label>
+                    <input type="number" min="0" name="acquired_parcels" value="0" class="form-control" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label>Pending Approvals</label>
+                    <input type="number" min="0" name="pending_approvals" value="0" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label>Planned Duration (Days)</label>
+                    <input type="number" min="1" name="planned_duration_days" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label>Elapsed Duration (Days)</label>
+                    <input type="number" min="0" name="elapsed_days" value="0" class="form-control" required>
+                </div>
+
+                <div class="col-md-12">
+                    <label>Project Status</label>
+                    <select name="status" class="form-select">
+                        <option value="Planning">Planning</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Delayed">Delayed</option>
+                    </select>
+                </div>
+
+                <div class="col-md-12">
+                    <label>Additional Notes</label>
+                    <textarea name="notes" class="form-control" rows="3"></textarea>
+                </div>
+
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <button class="btn btn-primary px-4" type="submit">
+                    Save Project
+                </button>
+                <a href="/" class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Project | LandSight AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body style="background:#f3f6fa">
+
+<div class="container py-5">
+    <div class="card border-0 shadow-sm p-4 mx-auto" style="max-width:850px">
+
+        <h2 class="fw-bold">Edit Acquisition Project</h2>
+        <p class="text-secondary">{{ project.project_name }}</p>
+
+        {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Project Name</label>
+                <input name="project_name" class="form-control"
+                       value="{{ project.project_name }}" required>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">District</label>
+                    <input name="district" class="form-control"
+                           value="{{ project.district }}" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">State</label>
+                    <input name="state" class="form-control"
+                           value="{{ project.state }}" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Total Parcels</label>
+                    <input type="number" min="1" name="total_parcels"
+                           class="form-control" value="{{ project.total_parcels }}" required>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Acquired Parcels</label>
+                    <input type="number" min="0" name="acquired_parcels"
+                           class="form-control" value="{{ project.acquired_parcels }}" required>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Pending Approvals</label>
+                    <input type="number" min="0" name="pending_approvals"
+                           class="form-control" value="{{ project.pending_approvals }}" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Planned Duration</label>
+                    <input type="number" min="1" name="planned_duration_days"
+                           class="form-control" value="{{ project.planned_duration_days }}" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Elapsed Duration</label>
+                    <input type="number" min="0" name="elapsed_days"
+                           class="form-control" value="{{ project.elapsed_days }}" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-select">
+                    {% for value, label in project.STATUS_CHOICES %}
+                    <option value="{{ value }}"
+                        {% if project.status == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Additional Notes</label>
+                <textarea name="notes" class="form-control" rows="3">{{ project.notes }}</textarea>
+            </div>
+
+            <button class="btn btn-primary">Update Project</button>
+            <a href="{% url 'project_detail' project.pk %}"
+               class="btn btn-outline-secondary">Cancel</a>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>
