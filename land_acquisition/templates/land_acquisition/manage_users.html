@@ -1,0 +1,776 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>LandSight | User Management</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f7fb;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #172b3d;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 245px;
+    background: linear-gradient(180deg, #12283a, #102334);
+    color: white;
+    padding: 28px 20px;
+    z-index: 10;
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: 750;
+    margin-bottom: 45px;
+}
+
+.brand i {
+    color: #8fc5ff;
+    margin-right: 9px;
+}
+
+.side-label {
+    color: #7892a6;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 12px;
+    margin-top: 20px;
+}
+
+.side-link {
+    display: block;
+    padding: 12px;
+    color: #c4d2dd;
+    text-decoration: none;
+    border-radius: 9px;
+    margin-bottom: 7px;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.side-link:hover,
+.side-link.active {
+    background: #24465d;
+    color: white;
+}
+
+.side-link.active {
+    box-shadow: inset 3px 0 #68a9f7;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 245px;
+    padding: 35px;
+}
+
+.eyebrow {
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: 28px;
+    font-weight: 750;
+    margin: 8px 0;
+}
+
+.subtitle {
+    color: #718096;
+    font-size: 13px;
+}
+
+/* PANELS */
+
+.panel {
+    background: white;
+    border: 1px solid #e7edf4;
+    border-radius: 14px;
+    padding: 24px;
+    margin-top: 22px;
+    box-shadow: 0 4px 15px #172b3d08;
+}
+
+.panel h2 {
+    font-size: 16px;
+    font-weight: 750;
+    margin-bottom: 20px;
+}
+
+/* FORM */
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce4ed;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    outline: none;
+    background: white;
+}
+
+input:focus,
+select:focus {
+    border-color: #4384df;
+    box-shadow: 0 0 0 3px #4384df18;
+}
+
+.btn-create {
+    background: #20a995;
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.btn-create:hover {
+    background: #168d7c;
+}
+
+/* MESSAGES */
+
+.alert {
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.success {
+    background: #eaf7f0;
+    color: #16845b;
+}
+
+.error {
+    background: #fff0f0;
+    color: #c43f3f;
+}
+
+/* USER TABLE */
+
+.role {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #eff5ff;
+    color: #2563eb;
+}
+
+.role-admin {
+    background: #f0eaff;
+    color: #7545bd;
+}
+
+.role-officer {
+    background: #e8f5ff;
+    color: #2375b9;
+}
+
+.role-viewer {
+    background: #edf1f6;
+    color: #64748b;
+}
+
+.table th {
+    color: #8190a0;
+    font-size: 11px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.table td {
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.user-avatar {
+    width: 34px;
+    height: 34px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #edf4ff;
+    color: #3976d8;
+    margin-right: 9px;
+    font-weight: 700;
+}
+
+.status-active {
+    color: #16845b;
+    font-weight: 650;
+}
+
+.status-inactive {
+    color: #d94848;
+    font-weight: 650;
+}
+
+.btn-delete {
+    background: #fff0f0;
+    color: #d94848;
+    border: 1px solid #ffdada;
+    padding: 7px 11px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-delete:hover {
+    background: #d94848;
+    color: white;
+}
+
+.protected {
+    color: #98a5b2;
+    font-size: 11px;
+}
+
+/* DELETE MODAL */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 27, 42, .68);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.delete-modal {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    border-radius: 17px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 20px 60px #0003;
+    animation: modalIn .2s ease-out;
+}
+
+.delete-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 17px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: #fff0f0;
+    color: #d94848;
+    font-size: 25px;
+}
+
+.delete-modal h2 {
+    font-size: 20px;
+    font-weight: 750;
+    margin-bottom: 10px;
+}
+
+.delete-modal p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 23px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.modal-actions button {
+    border: 0;
+    padding: 11px 17px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background: #edf1f6;
+    color: #53677a;
+}
+
+.confirm-btn {
+    background: #d94848;
+    color: white;
+}
+
+.confirm-btn:hover {
+    background: #b92e2e;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:760px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        padding: 15px;
+    }
+
+    .brand {
+        margin-bottom: 12px;
+    }
+
+    .main {
+        margin: 0;
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <i class="fa-solid fa-earth-asia"></i>
+        LandSight
+    </div>
+
+    <div class="side-label">WORKSPACE</div>
+
+    <a href="/" class="side-link">
+        <i class="fa-solid fa-gauge-high me-2"></i>
+        Dashboard
+    </a>
+
+    <a href="/projects/" class="side-link">
+        <i class="fa-solid fa-folder me-2"></i>
+        All Projects
+    </a>
+
+    <a href="/analytics/" class="side-link">
+        <i class="fa-solid fa-chart-line me-2"></i>
+        Risk Analytics
+    </a>
+
+    <div class="side-label">SYSTEM</div>
+
+    <a href="/users/" class="side-link active">
+        <i class="fa-solid fa-users me-2"></i>
+        User Management
+    </a>
+
+    <a href="/admin/" class="side-link">
+        <i class="fa-solid fa-sliders me-2"></i>
+        Django Administration
+    </a>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+    {% if messages %}
+    {% for msg in messages %}
+        <div class="alert success">
+            <i class="fa-solid fa-circle-check me-2"></i>
+            {{ msg }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+    <div class="eyebrow">System / Administration</div>
+
+    <h1>User Management</h1>
+
+    <p class="subtitle">
+        Create accounts, assign access roles and manage LandSight users.
+    </p>
+
+
+    <!-- CREATE ACCOUNT -->
+
+    <section class="panel">
+
+        <h2>
+            <i class="fa-solid fa-user-plus text-primary me-2"></i>
+            Create New Account
+        </h2>
+
+        {% if message %}
+            <div class="alert success">
+                <i class="fa-solid fa-circle-check me-2"></i>
+                {{ message }}
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <div class="alert error">
+                <i class="fa-solid fa-circle-exclamation me-2"></i>
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="username">Username</label>
+
+            <input
+                id="username"
+                name="username"
+                placeholder="Enter a username"
+                required
+            >
+
+            <label for="password">Temporary password</label>
+
+            <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Enter a strong password"
+                required
+            >
+
+            <label for="role">Assign role</label>
+
+            <select id="role" name="role" required>
+                <option value="">Select a role</option>
+                <option value="Admin">Admin</option>
+                <option value="Officer">Officer</option>
+                <option value="Viewer">Viewer</option>
+            </select>
+
+            <button class="btn-create" type="submit">
+                <i class="fa-solid fa-user-plus me-2"></i>
+                Create Account
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- REGISTERED USERS -->
+
+    <section class="panel">
+
+        <h2>
+            <i class="fa-solid fa-users text-primary me-2"></i>
+            Registered Users
+        </h2>
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Account Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for account in users %}
+
+                    <tr>
+
+                        <!-- USERNAME -->
+
+                        <td>
+                            <span class="user-avatar">
+                                {{ account.username|first|upper }}
+                            </span>
+
+                            <strong>{{ account.username }}</strong>
+                        </td>
+
+
+                        <!-- ROLE -->
+
+                        <td>
+
+                            {% if account.is_superuser %}
+
+                                <span class="role role-admin">
+                                    Super Admin
+                                </span>
+
+                            {% else %}
+
+                                {% for group in account.groups.all %}
+
+                                    {% if group.name == 'Admin' %}
+                                        <span class="role role-admin">
+                                            Admin
+                                        </span>
+                                    {% elif group.name == 'Officer' %}
+                                        <span class="role role-officer">
+                                            Officer
+                                        </span>
+                                    {% elif group.name == 'Viewer' %}
+                                        <span class="role role-viewer">
+                                            Viewer
+                                        </span>
+                                    {% else %}
+                                        <span class="role">
+                                            {{ group.name }}
+                                        </span>
+                                    {% endif %}
+
+                                {% empty %}
+
+                                    <span class="text-secondary">
+                                        No role assigned
+                                    </span>
+
+                                {% endfor %}
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ACCOUNT STATUS -->
+
+                        <td>
+
+                            {% if account.is_active %}
+
+                                <span class="status-active">
+                                    <i class="fa-solid fa-circle-check me-1"></i>
+                                    Active
+                                </span>
+
+                            {% else %}
+
+                                <span class="status-inactive">
+                                    <i class="fa-solid fa-circle-xmark me-1"></i>
+                                    Inactive
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ACTION -->
+
+                        <td style="min-width:230px;">
+
+    {% if not account.is_superuser and account.id != request.user.id %}
+
+        <form method="POST"
+              action="{% url 'change_user_role' account.id %}"
+              style="margin-bottom:9px;">
+
+            {% csrf_token %}
+
+            <select name="role"
+                    required
+                    style="width:100%;padding:8px;margin-bottom:7px;font-size:11px;">
+
+                <option value="" selected disabled>Change role to...</option>
+                <option value="Admin">Admin</option>
+                <option value="Officer">Officer</option>
+                <option value="Viewer">Viewer</option>
+
+            </select>
+
+            <button type="submit"
+                    style="background:#edf4ff;color:#2563eb;border:1px solid #d8e6ff;padding:7px 11px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;width:100%;">
+
+                <i class="fa-solid fa-user-pen me-1"></i>
+                Update Role
+
+            </button>
+
+        </form>
+
+        <button
+            type="button"
+            class="btn-delete"
+            onclick="openDeleteModal(
+                '{% url 'delete_user' account.id %}',
+                '{{ account.username|escapejs }}'
+            )">
+
+            <i class="fa-solid fa-trash me-1"></i>
+            Delete Account
+
+        </button>
+
+    {% else %}
+
+        <span class="protected">
+            <i class="fa-solid fa-shield-halved me-1"></i>
+            Protected
+        </span>
+
+    {% endif %}
+
+</td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="4" class="text-center text-secondary py-4">
+                            No user accounts found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <div class="text-secondary mt-4" style="font-size:11px;">
+        LandSight · Project Monitoring System · Version 1.0
+    </div>
+
+</main>
+
+
+<!-- DELETE CONFIRMATION MODAL -->
+
+<div class="modal-overlay" id="deleteModal">
+
+    <div class="delete-modal">
+
+        <div class="delete-icon">
+            <i class="fa-solid fa-trash-can"></i>
+        </div>
+
+        <h2>Delete User Account?</h2>
+
+        <p>
+            You are about to permanently delete
+            <strong id="deleteUsername"></strong>.
+            This action cannot be undone.
+        </p>
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                class="cancel-btn"
+                onclick="closeDeleteModal()"
+            >
+                Cancel
+            </button>
+
+            <form method="POST" id="deleteUserForm">
+                {% csrf_token %}
+
+                <button type="submit" class="confirm-btn">
+                    <i class="fa-solid fa-trash me-1"></i>
+                    Yes, Delete
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function openDeleteModal(url, username) {
+
+    document.getElementById("deleteUserForm").action = url;
+
+    document.getElementById("deleteUsername").textContent = username;
+
+    document.getElementById("deleteModal").classList.add("show");
+}
+
+function closeDeleteModal() {
+
+    document.getElementById("deleteModal").classList.remove("show");
+}
+
+document.getElementById("deleteModal").addEventListener("click", function(event) {
+
+    if (event.target === this) {
+        closeDeleteModal();
+    }
+
+});
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeDeleteModal();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

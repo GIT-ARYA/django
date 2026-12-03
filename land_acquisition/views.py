@@ -1,8 +1,85 @@
-
+from django.contrib.auth.models import User, Group
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
+from functools import wraps
 from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
 from .models import AcquisitionProject
+def role_required(*allowed_roles):
+    def decorator(view_func):
+        @wraps(view_func)
+        @login_required
+        def wrapper(request, *args, **kwargs):
+
+            if request.user.is_superuser:
+                return view_func(request, *args, **kwargs)
+
+            if request.user.groups.filter(
+                name__in=allowed_roles
+            ).exists():
+                return view_func(request, *args, **kwargs)
+
+            return render(
+    request,
+    'land_acquisition/403.html',
+    status=403
+)
+
+        return wrapper
+    return decorator
+@role_required('Admin')
+def manage_users(request):
+    message = None
+    error = None
+
+    if request.method == 'POST':
+        username = request.POST.get('username', '').strip()
+        password = request.POST.get('password', '')
+        role = request.POST.get('role', '')
+
+        if not username or not password:
+            error = "Please fill in all required fields."
+
+        elif User.objects.filter(username=username).exists():
+            error = "This username already exists."
+
+        elif role not in ['Admin', 'Officer', 'Viewer']:
+            error = "Please select a valid role."
+
+        else:
+            try:
+                validate_password(password)
+
+                user = User.objects.create_user(
+                    username=username,
+                    password=password
+                )
+
+                group = Group.objects.get(name=role)
+                user.groups.add(group)
+
+                message = f"Account for {username} created successfully."
+
+            except ValidationError as e:
+                error = " ".join(e.messages)
+
+    users = User.objects.prefetch_related('groups').order_by('username')
+
+    return render(request, 'land_acquisition/manage_users.html', {
+        'users': users,
+        'message': message,
+        'error': error,
+    })
 
 
+def permission_denied(request, exception=None):
+    return render(
+        request,
+        'land_acquisition/403.html',
+        status=403
+    )
+@role_required('Admin', 'Officer', 'Viewer')
 def dashboard(request):
     projects = AcquisitionProject.objects.all().order_by('-created_at')
 
@@ -27,7 +104,7 @@ def dashboard(request):
     return render(request, 'land_acquisition/dashboard.html', context)
 
 
-
+@role_required('Admin', 'Officer')
 def add_project(request):
     if request.method == 'POST':
         try:
@@ -69,7 +146,7 @@ def add_project(request):
 
     return render(request, 'land_acquisition/add_project.html')
 
-
+@role_required('Admin', 'Officer', 'Viewer')
 def project_list(request):
     projects = AcquisitionProject.objects.all().order_by('-created_at')
 
@@ -77,14 +154,14 @@ def project_list(request):
         'projects': projects
     })
 
-
+@role_required('Admin', 'Officer', 'Viewer')
 def project_detail(request, pk):
     project = get_object_or_404(AcquisitionProject, pk=pk)
 
     return render(request, 'land_acquisition/project_detail.html', {
         'project': project
     })
-
+@role_required('Admin', 'Officer')
 def edit_project(request, pk):
     project = get_object_or_404(AcquisitionProject, pk=pk)
 
@@ -126,7 +203,7 @@ def edit_project(request, pk):
         'project': project
     })
 
-
+@role_required('Admin')
 def delete_project(request, pk):
     project = get_object_or_404(AcquisitionProject, pk=pk)
 
@@ -135,7 +212,7 @@ def delete_project(request, pk):
         return redirect('project_list')
 
     return redirect('project_detail', pk=project.pk)
-
+@role_required('Admin', 'Officer', 'Viewer')
 def analytics(request):
     projects = AcquisitionProject.objects.all()
 
@@ -169,4 +246,53 @@ def analytics(request):
     return render(request, 'land_acquisition/analytics.html', context)
 
 
-    
+@role_required('Admin')
+def delete_user(request, user_id):
+
+    if request.method != 'POST':
+        return redirect('manage_users')
+
+    user = get_object_or_404(User, id=user_id)
+
+    # Protect the currently logged-in account
+    if user.id == request.user.id:
+        return redirect('manage_users')
+
+    # Protect Django superuser accounts
+    if user.is_superuser:
+        return redirect('manage_users')
+
+    username = user.username
+    user.delete()
+
+    return redirect('manage_users')
+@role_required('Admin')
+def change_user_role(request, user_id):
+
+    if request.method != 'POST':
+        return redirect('manage_users')
+
+    user = get_object_or_404(User, id=user_id)
+
+    # Protect superuser and currently logged-in account
+    if user.is_superuser or user.id == request.user.id:
+        return redirect('manage_users')
+
+    new_role = request.POST.get('role', '')
+
+    if new_role not in ['Admin', 'Officer', 'Viewer']:
+        return redirect('manage_users')
+
+    group = get_object_or_404(Group, name=new_role)
+
+    # Remove previous role and assign the new one
+    user.groups.clear()
+    user.groups.add(group)
+
+    from django.contrib import messages
+    messages.success(
+        request,
+        f"{user.username}'s role was successfully changed to {new_role}."
+    )
+
+    return redirect('manage_users')

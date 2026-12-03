@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LandSight | Login</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #0d1b2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            color: #172b3d;
+        }
+
+        .login-layout {
+            width: 950px;
+            max-width: 100%;
+            min-height: 570px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px #0005;
+        }
+
+        .brand-panel {
+            background: linear-gradient(145deg, #142e45, #0c1c2d);
+            color: white;
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-panel::before,
+        .brand-panel::after {
+            content: "";
+            position: absolute;
+            border: 1px solid #ffffff15;
+            border-radius: 50%;
+            width: 330px;
+            height: 330px;
+            right: -150px;
+            top: 80px;
+        }
+
+        .brand-panel::after {
+            width: 230px;
+            height: 230px;
+            right: -100px;
+            top: 130px;
+        }
+
+        .brand {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-icon {
+            width: 52px;
+            height: 52px;
+            background: #244c68;
+            color: #8cc8ff;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .brand h1 {
+            font-size: 32px;
+            margin: 0;
+            letter-spacing: -.8px;
+        }
+
+        .brand p {
+            color: #9fb5c7;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 7px;
+        }
+
+        .brand-message {
+            position: relative;
+            z-index: 1;
+            margin-top: 65px;
+        }
+
+        .brand-message h2 {
+            font-size: 29px;
+            line-height: 1.3;
+            margin: 0 0 15px;
+        }
+
+        .brand-message p {
+            color: #a9bdcc;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .brand-footer {
+            position: relative;
+            z-index: 1;
+            color: #829caf;
+            font-size: 11px;
+        }
+
+        .form-panel {
+            padding: 65px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .welcome {
+            color: #2563eb;
+            text-transform: uppercase;
+            font-size: 11px;
+            font-weight: 750;
+            letter-spacing: 1.5px;
+        }
+
+        .form-panel h2 {
+            font-size: 28px;
+            margin: 10px 0 8px;
+        }
+
+        .description {
+            color: #8290a0;
+            font-size: 13px;
+            margin: 0 0 32px;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+            color: #34485a;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 43px 14px 14px;
+            border: 1px solid #dce4ed;
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+            transition: .2s;
+        }
+
+        input:focus {
+            border-color: #4384df;
+            box-shadow: 0 0 0 3px #4384df18;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #91a0af;
+            cursor: pointer;
+        }
+
+        .login-button {
+            width: 100%;
+            border: 0;
+            border-radius: 9px;
+            padding: 15px;
+            margin-top: 5px;
+            background: #20a995;
+            color: white;
+            font-size: 14px;
+            font-weight: 750;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .login-button:hover {
+            background: #168d7c;
+            transform: translateY(-1px);
+        }
+
+        .error-message {
+            background: #fff0f0;
+            color: #c43f3f;
+            border: 1px solid #ffdada;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .security-note {
+            text-align: center;
+            margin-top: 25px;
+            color: #98a5b2;
+            font-size: 11px;
+        }
+
+        @media(max-width: 700px) {
+            .login-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-panel {
+                padding: 30px;
+            }
+
+            .brand-message {
+                margin-top: 30px;
+            }
+
+            .brand-message h2 {
+                font-size: 23px;
+            }
+
+            .brand-footer {
+                margin-top: 30px;
+            }
+
+            .form-panel {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-layout">
+
+    <section class="brand-panel">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-earth-asia"></i>
+            </div>
+
+            <h1>LandSight</h1>
+            <p>Acquisition Intelligence</p>
+        </div>
+
+        <div class="brand-message">
+            <h2>Smarter monitoring.<br>Better decisions.</h2>
+
+            <p>
+                Monitor land acquisition projects, track progress,
+                and identify potential risks through one centralized
+                workspace.
+            </p>
+        </div>
+
+        <div class="brand-footer">
+            LandSight · Project Monitoring System · Version 1.0
+        </div>
+
+    </section>
+
+
+    <section class="form-panel">
+
+        <span class="welcome">Welcome back</span>
+
+        <h2>Sign in to LandSight</h2>
+
+        <p class="description">
+            Enter your account details to access your workspace.
+        </p>
+
+        {% if form.errors %}
+            <div class="error-message">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                Invalid username or password. Please try again.
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="username">USERNAME</label>
+
+                <div class="input-wrap">
+                    <input
+                        id="username"
+                        type="text"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                        autofocus
+                    >
+                    <i class="fa-solid fa-user input-icon"></i>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="password">PASSWORD</label>
+
+                <div class="input-wrap">
+                    <input
+                        id="password"
+                        type="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <i
+                        class="fa-solid fa-eye input-icon"
+                        id="togglePassword"
+                        onclick="togglePasswordVisibility()"
+                    ></i>
+                </div>
+            </div>
+
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <button type="submit" class="login-button">
+                Sign in <i class="fa-solid fa-arrow-right ms-2"></i>
+            </button>
+
+        </form>
+
+        <div class="security-note">
+            <i class="fa-solid fa-shield-halved"></i>
+            Secure access to your LandSight workspace
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+    function togglePasswordVisibility() {
+        const password = document.getElementById("password");
+        const icon = document.getElementById("togglePassword");
+
+        if (password.type === "password") {
+            password.type = "text";
+            icon.classList.replace("fa-eye", "fa-eye-slash");
+        } else {
+            password.type = "password";
+            icon.classList.replace("fa-eye-slash", "fa-eye");
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -415,6 +415,90 @@
                 grid-template-columns: 1fr;
             }
         }
+        .delete-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 27, 42, .65);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.delete-overlay.show {
+    display: flex;
+}
+
+.delete-modal {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    border-radius: 17px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 20px 60px #0003;
+    animation: modalIn .2s ease-out;
+}
+
+.delete-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 17px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: #fff0f0;
+    color: #d94848;
+    font-size: 25px;
+}
+
+.delete-modal h2 {
+    font-size: 20px;
+    font-weight: 750;
+    margin-bottom: 10px;
+}
+
+.delete-modal p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 23px;
+}
+
+.delete-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.delete-actions button {
+    border: 0;
+    padding: 11px 17px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cancel-delete {
+    background: #edf1f6;
+    color: #53677a;
+}
+
+.confirm-delete {
+    background: #d94848;
+    color: white;
+}
+
+.confirm-delete:hover {
+    background: #b92e2e;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(10px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
     </style>
 </head>
 
@@ -456,6 +540,21 @@
     </nav>
 
     <div class="nav-label mt-4">SYSTEM</div>
+    {% if request.user.is_superuser %}
+    <a href="{% url 'manage_users' %}" class="side-link">
+        <i class="fa-solid fa-users"></i>
+        User Management
+    </a>
+{% else %}
+    {% for group in request.user.groups.all %}
+        {% if group.name == 'Admin' %}
+            <a href="{% url 'manage_users' %}" class="side-link">
+                <i class="fa-solid fa-users"></i>
+                User Management
+            </a>
+        {% endif %}
+    {% endfor %}
+{% endif %}
 
     <a href="/admin/" class="side-link">
         <i class="fa-solid fa-sliders"></i> Administration
@@ -805,28 +904,41 @@
 
         <div class="d-flex flex-wrap gap-2">
 
-            <a href="{% url 'edit_project' project.pk %}"
-               class="btn btn-primary">
-
+            {% if request.user.is_superuser %}
+    <a href="{% url 'edit_project' project.pk %}" class="btn btn-primary">
+        <i class="fa-solid fa-pen-to-square me-2"></i>
+        Edit Project
+    </a>
+{% else %}
+    {% for group in request.user.groups.all %}
+        {% if group.name == 'Admin' or group.name == 'Officer' %}
+            <a href="{% url 'edit_project' project.pk %}" class="btn btn-primary">
                 <i class="fa-solid fa-pen-to-square me-2"></i>
                 Edit Project
-
             </a>
+        {% endif %}
+    {% endfor %}
+{% endif %}
 
-            <form method="POST"
-                  action="{% url 'delete_project' project.pk %}"
-                  onsubmit="return confirm('Are you sure you want to delete this project? This action cannot be undone.');">
-
-                {% csrf_token %}
-
-                <button type="submit" class="btn btn-outline-danger">
-
-                    <i class="fa-solid fa-trash me-2"></i>
-                    Delete Project
-
-                </button>
-
-            </form>
+            {% if request.user.is_superuser %}
+    <button type="button"
+            class="btn btn-outline-danger"
+            onclick="openDeleteModal()">
+        <i class="fa-solid fa-trash me-2"></i>
+        Delete Project
+    </button>
+{% else %}
+    {% for group in request.user.groups.all %}
+        {% if group.name == 'Admin' %}
+            <button type="button"
+                    class="btn btn-outline-danger"
+                    onclick="openDeleteModal()">
+                <i class="fa-solid fa-trash me-2"></i>
+                Delete Project
+            </button>
+        {% endif %}
+    {% endfor %}
+{% endif %}
 
             <a href="/projects/" class="btn btn-outline-secondary">
                 <i class="fa-solid fa-arrow-left me-2"></i>
@@ -842,6 +954,60 @@
     </footer>
 
 </main>
+<div class="delete-overlay" id="deleteModal">
+    <div class="delete-modal">
 
+        <div class="delete-icon">
+            <i class="fa-solid fa-trash-can"></i>
+        </div>
+
+        <h2>Delete this project?</h2>
+
+        <p>
+            You are about to permanently delete
+            <strong>{{ project.project_name }}</strong>.
+            This action cannot be undone.
+        </p>
+
+        <div class="delete-actions">
+            <button type="button"
+                    class="cancel-delete"
+                    onclick="closeDeleteModal()">
+                Cancel
+            </button>
+
+            <form method="POST"
+                  action="{% url 'delete_project' project.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="confirm-delete">
+                    Yes, delete project
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function openDeleteModal() {
+    document.getElementById('deleteModal').classList.add('show');
+}
+
+function closeDeleteModal() {
+    document.getElementById('deleteModal').classList.remove('show');
+}
+
+document.getElementById('deleteModal').addEventListener('click', function(event) {
+    if (event.target === this) {
+        closeDeleteModal();
+    }
+});
+
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        closeDeleteModal();
+    }
+});
+</script>
 </body>
 </html>
